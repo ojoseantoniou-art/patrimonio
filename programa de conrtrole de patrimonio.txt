@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CB Asset Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --brand: #FF6B00;
+            --bg: #0a0a0b;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #e4e4e7;
+            --text-dim: #71717a;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(255, 107, 0, 0.07) 0%, transparent 30%),
+                radial-gradient(circle at 100% 100%, rgba(255, 107, 0, 0.04) 0%, transparent 30%);
+            color: var(--text-main);
+            margin: 0;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .brand-title h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            background: linear-gradient(to right, #fff, #71717a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-title span {
+            color: var(--brand);
+            font-size: 11px;
+            letter-spacing: 4px;
+            display: block;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .btn-download {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+            text-transform: uppercase;
+        }
+
+        .btn-download:hover { border-color: var(--brand); background: rgba(255, 107, 0, 0.1); }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .bento-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 24px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .bento-card h3 { font-size: 9px; color: var(--text-dim); margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+        .bento-card .count { font-size: 32px; font-weight: 700; margin-top: 10px; display: block; }
+        .total-highlight { border-color: rgba(255, 107, 0, 0.3); background: linear-gradient(145deg, rgba(255,107,0,0.05), transparent); }
+        .total-highlight .count { color: var(--brand); }
+
+        .action-bar {
+            background: var(--glass);
+            padding: 12px;
+            border-radius: 100px;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 50px;
+            display: flex;
+            gap: 10px;
+            backdrop-filter: blur(20px);
+        }
+
+        input, select {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            color: white;
+            outline: none;
+            font-size: 13px;
+            flex: 1;
+            border-radius: 100px;
+            appearance: none;
+        }
+
+        select option { background: #111; color: white; }
+        input:focus, select:focus { background: rgba(255,255,255,0.05); }
+
+        .btn-save { 
+            background: var(--brand); 
+            color: white; 
+            border: none; 
+            padding: 12px 35px; 
+            border-radius: 100px; 
+            font-weight: 700; 
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn-save:hover { transform: scale(1.03); box-shadow: 0 0 20px rgba(255, 107, 0, 0.2); }
+
+        .table-section {
+            background: var(--glass);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+        }
+
+        .search-area { 
+            padding: 25px 30px; 
+            border-bottom: 1px solid var(--glass-border); 
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        #busca { width: 100%; font-size: 14px; border: none; background: transparent; color: white; outline: none; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 20px 30px; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; }
+        td { padding: 20px 30px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.02); }
+        
+        tr:hover td { background: rgba(255,255,255,0.01); }
+
+        .status-pill { 
+            padding: 5px 12px; 
+            border-radius: 100px; 
+            font-size: 10px; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+
+        .btn-action {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--text-dim);
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-action:hover { color: white; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <header>
+        <div class="brand-title">
+            <h1>CONTROLE DE PATRIMÔNIO</h1>
+            <span>CB CONTABILL</span>
+        </div>
+        <button class="btn-download" onclick="exportarCSV()">Download</button>
+    </header>
+
+    <div class="dashboard" id="dash-container"></div>
+
+    <div class="action-bar">
+        <input type="text" id="id" placeholder="ID">
+        <input type="text" id="equip" placeholder="Item" list="sug-equip">
+        <input type="text" id="serial" placeholder="S/N">
+        <input type="text" id="resp" placeholder="Responsável" list="sug-resp">
+        <input type="text" id="setor" placeholder="Setor" list="sug-setor">
+        <select id="status">
+            <option value="" disabled selected>Status</option>
+            <option value="Em uso">Em uso</option>
+            <option value="Estoque">Estoque</option>
+            <option value="Indisponível">Indisponível</option>
+            <option value="Manutenção">Manutenção</option>
+        </select>
+        <button class="btn-save" onclick="salvar()">Adicionar</button>
+    </div>
+
+    <datalist id="sug-equip"></datalist>
+    <datalist id="sug-resp"></datalist>
+    <datalist id="sug-setor"></datalist>
+
+    <div class="table-section">
+        <div class="search-area">
+            <i data-lucide="search" size="18" style="color:var(--brand)"></i>
+            <input type="text" id="busca" placeholder="Pesquisar..." onkeyup="render()">
+        </div>
+        <table id="tabela">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Equipamento</th>
+                    <th>Série</th>
+                    <th>Responsável</th>
+                    <th>Setor</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Ações</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    let db = JSON.parse(localStorage.getItem('cb_v5_pro')) || [];
+
+    function render() {
+        const tbody = document.querySelector('#tabela tbody');
+        const termo = document.getElementById('busca').value.toLowerCase();
+        const filtrados = db.filter(i => Object.values(i).some(v => String(v).toLowerCase().includes(termo)));
+
+        tbody.innerHTML = filtrados.map(i => `
+            <tr>
+                <td style="color:var(--brand); font-weight:700">#${i.id}</td>
+                <td style="font-weight:500; color:white">${i.equip}</td>
+                <td style="color:var(--text-dim); font-family: monospace;">${i.serial}</td>
+                <td>${i.resp}</td>
+                <td>${i.setor}</td>
+                <td><span class="status-pill">${i.status}</span></td>
+                <td style="text-align: right;">
+                    <button class="btn-action" onclick="edit('${i.id}')" title="Editar"><i data-lucide="edit-3" size="16"></i></button>
+                    <button class="btn-action" onclick="remover('${i.id}')" title="Excluir"><i data-lucide="trash-2" size="16"></i></button>
+                </td>
+            </tr>
+        `).reverse().join('');
+
+        atualizarDashboard();
+        atualizarSugestoes();
+        lucide.createIcons();
+        localStorage.setItem('cb_v5_pro', JSON.stringify(db));
+    }
+
+    function atualizarDashboard() {
+        const counts = db.reduce((acc, curr) => {
+            acc.total = (acc.total || 0) + 1;
+            const key = curr.equip.split(' ')[0];
+            acc[key] = (acc[key] || 0) + 1;
+            return acc;
+        }, {});
+
+        let html = `<div class="bento-card total-highlight"><h3>Ativos Totais</h3><span class="count">${counts.total || 0}</span></div>`;
+        for (const [key, val] of Object.entries(counts)) {
+            if(key !== 'total') {
+                html += `<div class="bento-card"><h3>${key}s</h3><span class="count">${val}</span></div>`;
+            }
+        }
+        document.getElementById('dash-container').innerHTML = html;
+    }
+
+    function atualizarSugestoes() {
+        ['equip', 'resp', 'setor'].forEach(f => {
+            const vals = [...new Set(db.map(i => i[f]))].filter(Boolean);
+            document.getElementById('sug-'+f).innerHTML = vals.map(v => `<option value="${v}">`).join('');
+        });
+    }
+
+    function salvar() {
+        const idVal = document.getElementById('id').value.trim().toUpperCase();
+        const equipVal = document.getElementById('equip').value.trim().toUpperCase();
+        const statusVal = document.getElementById('status').value;
+        
+        if(!idVal || !equipVal || !statusVal) {
+            alert("Preencha os campos obrigatórios.");
+            return;
+        }
+
+        const item = {
+            id: idVal,
+            equip: equipVal,
+            serial: document.getElementById('serial').value.trim().toUpperCase() || "N/A",
+            resp: document.getElementById('resp').value.trim().toUpperCase(),
+            setor: document.getElementById('setor').value.trim().toUpperCase(),
+            status: statusVal
+        };
+
+        const idx = db.findIndex(x => x.id === item.id);
+        if(idx > -1) db[idx] = item; else db.push(item);
+        
+        ['id','equip','serial','resp','setor'].forEach(f => document.getElementById(f).value = '');
+        document.getElementById('status').value = "";
+        render();
+    }
+
+    function remover(id) { if(confirm(`Remover ativo ${id}?`)) { db = db.filter(x => x.id !== id); render(); } }
+
+    function edit(id) {
+        const i = db.find(x => x.id === id);
+        if(!i) return;
+        ['id','equip','serial','resp','setor','status'].forEach(f => document.getElementById(f).value = i[f]);
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function exportarCSV() {
+        let csv = "ID;Item;Serie;Responsavel;Setor;Status\n" + db.map(i => `${i.id};${i.equip};${i.serial};${i.resp};${i.setor};${i.status}`).join("\n");
+        const blob = new Blob(["\ufeff" + csv], { type: 'text/csv' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Patrimonio_Export.csv`;
+        link.click();
+    }
+
+    render();
+</script>
+</body>
+</html>
